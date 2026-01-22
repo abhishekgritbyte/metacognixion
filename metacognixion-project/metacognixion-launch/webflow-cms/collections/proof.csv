@@ -1,0 +1,80 @@
+name,slug,type,client_name,headline,challenge,solution,results,is_featured,is_public,meta_title,meta_description
+International Customs Authority,customs-authority-project,case_study,International Customs Authority,"Regulatory Compliance Platform Delivered Under Extreme Deadline","An international customs and border authority required a comprehensive regulatory compliance platform with less than 90 days until a hard regulatory deadline. Their existing vendor had failed to deliver, leaving critical functionality incomplete.","MetaCognixion deployed a full development team within 72 hours of initial contact. We:
+
+- Conducted rapid codebase assessment and stabilization
+- Established parallel development tracks for critical modules
+- Implemented automated testing to ensure regulatory compliance
+- Coordinated with authority technical staff and stakeholders
+- Delivered incremental releases for validation throughout
+
+Our team worked across time zones to maintain 18-hour development coverage during critical phases.","- Platform delivered 2 weeks before regulatory deadline
+- Zero critical defects in production
+- System processed 100,000+ transactions in first month
+- Authority avoided significant regulatory penalties
+- Ongoing partnership for system enhancement",true,true,Government Technology Case Study | Regulatory Platform | MetaCognixion,How MetaCognixion delivered a critical regulatory compliance platform for an international customs authority under extreme deadline pressure.
+
+Enterprise SaaS Recovery,enterprise-saas-recovery,case_study,Enterprise Software Company,"Complete Platform Recovery After Development Team Departure","A mid-stage enterprise software company lost their entire development team due to an acquisition-related dispute. They had 6 weeks until a critical customer deployment with a partially complete platform.","MetaCognixion executed a complete development takeover:
+
+- Full codebase audit and documentation within 48 hours
+- Identified and prioritized critical path to customer deployment
+- Rebuilt CI/CD pipeline for faster iteration
+- Added automated testing for deployment confidence
+- Deployed senior engineers to complete core functionality
+- Maintained daily communication with customer stakeholders","- Customer deployment completed on schedule
+- Platform stability exceeded original team's metrics
+- Customer expanded contract based on delivery confidence
+- Company successfully closed Series B during engagement
+- Transitioned to long-term development partnership",true,true,SaaS Development Recovery | Team Takeover | MetaCognixion,Enterprise SaaS platform recovery after complete development team departure. On-time customer deployment achieved.
+
+Healthcare Training Simulation,healthcare-training-sim,case_study,Regional Healthcare Network,"VR Surgical Training Platform for Multi-Hospital Network","A regional healthcare network needed to standardize surgical training across 12 hospitals while reducing costs associated with cadaver labs and equipment time. Traditional training methods couldn't scale.","MetaCognixion developed a comprehensive VR surgical training platform:
+
+- High-fidelity procedural simulations for 8 surgical procedures
+- Haptic feedback integration for realistic tactile response
+- Competency tracking and assessment system
+- LMS integration with existing hospital training systems
+- Multi-user capability for team-based procedures
+- Analytics dashboard for training directors","- 60% reduction in cadaver lab costs
+- Training throughput increased 3x
+- Competency assessment scores improved 25%
+- Platform deployed across all 12 hospitals
+- Ongoing content development for additional procedures",true,true,Healthcare VR Training | Surgical Simulation | MetaCognixion,VR surgical training platform for healthcare network. Reduced training costs while improving competency outcomes.
+
+Blockchain Supply Chain,blockchain-supply-chain,case_study,Manufacturing Conglomerate,"Supply Chain Transparency Platform for International Manufacturing","A manufacturing conglomerate needed to demonstrate supply chain transparency for ESG compliance and customer requirements. Traditional tracking systems couldn't provide the auditability required.","MetaCognixion built a permissioned blockchain platform for supply chain tracking:
+
+- Custom smart contracts for provenance tracking
+- Integration with existing ERP and logistics systems
+- Mobile application for supplier data entry
+- Auditor dashboard with verification tools
+- API layer for customer transparency portals
+- Training program for 200+ suppliers","- Full supply chain visibility for 3 product lines
+- ESG audit time reduced by 70%
+- Customer transparency portal launched
+- 200+ suppliers onboarded within 6 months
+- Platform serves as competitive differentiator",false,true,Blockchain Supply Chain | Transparency Platform | MetaCognixion,Blockchain-based supply chain transparency platform for manufacturing. ESG compliance and customer transparency achieved.
+
+AI Document Processing,ai-document-processing,case_study,Financial Services Firm,"Intelligent Document Processing for Loan Operations","A financial services firm processed 50,000+ loan documents monthly. Manual review created bottlenecks, errors, and compliance risk. They needed intelligent automation without sacrificing accuracy.","MetaCognixion developed an AI-powered document processing system:
+
+- Computer vision for document classification and extraction
+- NLP models for unstructured data interpretation
+- Human-in-the-loop workflow for edge cases
+- Integration with loan origination system
+- Audit trail and compliance documentation
+- Continuous model improvement pipeline","- 80% of documents processed without human review
+- Processing time reduced from 45 minutes to 3 minutes average
+- Error rate decreased by 65%
+- Compliance audit passed with zero findings
+- ROI achieved within 8 months",true,true,AI Document Processing | Financial Services | MetaCognixion,AI-powered document processing for financial services. 80% automation rate achieved with improved accuracy.
+
+Strategic Technology Partner,strategic-tech-partner,partner,Global Technology Consultancy,"Multi-Million Dollar Strategic Partnership","MetaCognixion operates as a strategic technology delivery partner for a multi-million-dollar international technology company with operations in Dubai, Korea, and India. This partnership provides us with expanded execution capacity while maintaining US-based command and accountability.","Through this partnership, we:
+
+- Access elite development talent across multiple time zones
+- Provide 24/7 development coverage for urgent projects
+- Scale team capacity rapidly for large engagements
+- Maintain consistent quality through shared standards
+- Deliver complex projects with distributed coordination
+
+The partnership operates under MetaCognixion's quality standards and US-based project management.","- 3+ years of successful collaboration
+- 50+ projects delivered through partnership
+- Government-grade delivery capability
+- Global coverage with US accountability
+- Rapid scaling capacity available",true,true,Strategic Technology Partnership | MetaCognixion,MetaCognixion's strategic partnership with global technology consultancy enables elite execution with US-based accountability.

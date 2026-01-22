@@ -1,0 +1,241 @@
+// =============================================================================
+// FILE: prisma/schema.prisma
+// MetaCognixion Atlas - Database Schema
+// =============================================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// -----------------------------------------------------------------------------
+// ENUMS
+// -----------------------------------------------------------------------------
+
+enum LeadType {
+  emergency
+  government
+  standard
+}
+
+enum LeadStatus {
+  new
+  qualified
+  contacted
+  meeting_scheduled
+  proposal_sent
+  won
+  lost
+}
+
+enum ServiceType {
+  ai_development
+  blockchain
+  xr_simulation
+  lms_xr
+  saas_platform
+  takeover
+  custom_software
+}
+
+enum Industry {
+  government
+  education
+  enterprise
+  retail
+  healthcare
+  finance
+  other
+}
+
+enum Timeline {
+  immediate   // 72 hours
+  urgent      // 7 days
+  standard    // 14 days
+  flexible    // 30 days
+  planning    // 60+ days
+}
+
+enum EventType {
+  lead_created
+  conversation_started
+  conversation_ended
+  booking_created
+  booking_confirmed
+  ghl_contact_created
+  ghl_opportunity_created
+  email_sent
+  sms_sent
+  error
+}
+
+// -----------------------------------------------------------------------------
+// LEAD MODEL
+// -----------------------------------------------------------------------------
+
+model Lead {
+  id                String       @id @default(cuid())
+  
+  // Lead Classification
+  leadType          LeadType     @default(standard)
+  status            LeadStatus   @default(new)
+  priority          Int          @default(5) // 1-10, 1 = highest
+  
+  // Contact Information
+  firstName         String?
+  lastName          String?
+  email             String?
+  phone             String?
+  company           String?
+  jobTitle          String?
+  
+  // Project Details
+  industry          Industry?
+  serviceInterest   ServiceType[]
+  timeline          Timeline?
+  budgetMin         Int?
+  budgetMax         Int?
+  projectSummary    String?       @db.Text
+  techStack         String[]      @default([])
+  identifiedRisks   String[]      @default([])
+  
+  // Routing & Source
+  assignedTo        String?       // Team member ID
+  source            String?       @default("webflow")
+  utmSource         String?
+  utmMedium         String?
+  utmCampaign       String?
+  referrer          String?
+  landingPage       String?
+  
+  // External IDs
+  ghlContactId      String?       @unique
+  ghlOpportunityId  String?
+  calendarEventId   String?
+  
+  // Consent & Compliance
+  consentMarketing  Boolean       @default(false)
+  consentDataUse    Boolean       @default(false)
+  ipAddress         String?
+  userAgent         String?
+  
+  // Timestamps
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+  lastContactedAt   DateTime?
+  meetingScheduled  DateTime?
+  
+  // Relations
+  conversations     Conversation[]
+  events            EventLog[]
+  
+  @@index([email])
+  @@index([phone])
+  @@index([leadType])
+  @@index([status])
+  @@index([createdAt])
+}
+
+// -----------------------------------------------------------------------------
+// CONVERSATION MODEL
+// -----------------------------------------------------------------------------
+
+model Conversation {
+  id              String    @id @default(cuid())
+  sessionId       String    @unique
+  
+  // Conversation Data
+  transcript      Json      // Array of { role, content, timestamp }
+  metadata        Json?     // Device info, page, UTM, etc.
+  
+  // AI Analysis
+  extractedData   Json?     // Structured data extracted by Atlas
+  sentiment       String?   // positive, neutral, negative
+  intent          String?   // booking, inquiry, emergency, etc.
+  
+  // Status
+  isComplete      Boolean   @default(false)
+  convertedToLead Boolean   @default(false)
+  
+  // Timestamps
+  startedAt       DateTime  @default(now())
+  endedAt         DateTime?
+  
+  // Relations
+  lead            Lead?     @relation(fields: [leadId], references: [id])
+  leadId          String?
+  
+  @@index([sessionId])
+  @@index([startedAt])
+}
+
+// -----------------------------------------------------------------------------
+// EVENT LOG MODEL
+// -----------------------------------------------------------------------------
+
+model EventLog {
+  id          String    @id @default(cuid())
+  
+  // Event Details
+  eventType   EventType
+  payload     Json?
+  error       String?   @db.Text
+  
+  // Context
+  sessionId   String?
+  endpoint    String?
+  
+  // Timestamps
+  createdAt   DateTime  @default(now())
+  
+  // Relations
+  lead        Lead?     @relation(fields: [leadId], references: [id])
+  leadId      String?
+  
+  @@index([eventType])
+  @@index([createdAt])
+  @@index([leadId])
+}
+
+// -----------------------------------------------------------------------------
+// BOOKING MODEL (for tracking calendar events)
+// -----------------------------------------------------------------------------
+
+model Booking {
+  id              String    @id @default(cuid())
+  
+  // Calendar Event
+  calendarEventId String    @unique
+  calendarId      String    // Which calendar
+  meetLink        String?
+  
+  // Meeting Details
+  meetingType     String    // emergency_takeover, gov_briefing, discovery
+  title           String
+  description     String?   @db.Text
+  
+  // Time
+  startTime       DateTime
+  endTime         DateTime
+  timezone        String    @default("America/New_York")
+  
+  // Attendees
+  attendeeEmail   String
+  attendeeName    String?
+  
+  // Status
+  status          String    @default("confirmed") // confirmed, cancelled, completed
+  reminderSent    Boolean   @default(false)
+  
+  // Timestamps
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  
+  @@index([calendarEventId])
+  @@index([startTime])
+  @@index([attendeeEmail])
+}

@@ -1,0 +1,69 @@
+name,slug,headline,description,urgency_level,timeline,cta_text,priority
+Project Emergency Rescue,project-emergency-rescue,"Your Development Team Just Quit. The Deadline Hasn't.","The nightmare scenario: your development team has departed—resignation, dispute, or worse—and you're left with an incomplete codebase, looming deadlines, and stakeholders expecting delivery.
+
+**This Is What We Built For.**
+
+MetaCognixion's Development On The Go™ team has recovered projects from exactly this situation. Within hours of your call, we:
+
+1. **Assess** - Rapid codebase analysis and status determination
+2. **Stabilize** - Secure access, document state, prevent further issues
+3. **Plan** - Realistic timeline and resource allocation
+4. **Execute** - Full takeover or augmentation to hit your deadline
+
+**We've Done This Before:**
+Our team has recovered projects for organizations ranging from startups to international government authorities. We understand the pressure you're under.
+
+**Response Time:**
+Initial assessment call within 2 hours. Team deployment within 24-72 hours.",emergency,72 hours,Get Emergency Assessment,1
+
+Production System Down,production-system-down,"Critical System Failure. Every Minute Costs Money.","Your production system is down or critically degraded. Users are impacted. Revenue is bleeding. Your team is overwhelmed or unavailable.
+
+**Immediate Response Available.**
+
+MetaCognixion maintains an incident response capability for exactly these moments. We can provide:
+
+- **Immediate triage** - Join your war room within hours
+- **Expert diagnosis** - Senior engineers with production incident experience
+- **Stabilization** - Get systems functional while identifying root cause
+- **Recovery** - Full restoration and post-incident review
+
+**What We Need From You:**
+- System access and documentation
+- Current team availability (if any)
+- Business priority guidance
+
+**Our Commitment:**
+We don't leave until your systems are stable.",emergency,24 hours,Request Incident Response,2
+
+Deadline Acceleration,deadline-acceleration,"The Timeline Just Got Cut in Half. Now What?","The scope didn't change but the deadline did. Whether it's investor pressure, market timing, or contractual obligations, you need to ship faster than your current team can deliver.
+
+**We Add Capacity Fast.**
+
+MetaCognixion can augment your existing team or run parallel workstreams to accelerate delivery:
+
+- **Team Augmentation** - Senior engineers embedded with your team
+- **Parallel Development** - We take defined modules while you continue core work
+- **Process Acceleration** - CI/CD improvements, automation, faster iteration
+
+**How We Work:**
+We integrate with your existing processes—your tools, your repos, your standups. Minimal onboarding overhead, maximum velocity increase.
+
+**Typical Engagement:**
+2-week sprints with clear deliverables and daily coordination.",urgent,7-14 days,Discuss Acceleration,3
+
+Legacy System Modernization,legacy-modernization,"Your Legacy System Works. Until It Doesn't.","The system that runs your business was built a decade ago. It works, but it's increasingly fragile, difficult to modify, and impossible to hire for. You know you need to modernize, but you can't risk disruption.
+
+**We Modernize Without Breaking What Works.**
+
+MetaCognixion specializes in incremental modernization strategies that reduce risk while delivering value:
+
+- **Strangler Pattern** - Gradually replace components while maintaining operation
+- **API Wrapping** - Modern interfaces for legacy core systems
+- **Data Migration** - Zero-downtime database transitions
+- **Parallel Running** - New system validation before cutover
+
+**Our Approach:**
+We start with comprehensive documentation of your existing system—often creating better documentation than originally existed. Then we build a migration roadmap that balances risk, cost, and timeline.
+
+**Typical Timeline:**
+3-12 months depending on system complexity.",standard,30-90 days,Schedule Assessment,4

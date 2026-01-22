@@ -1,0 +1,21 @@
+# MetaCognixion Robots.txt
+# https://metacognixion.com
+
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://metacognixion.com/sitemap.xml
+
+# Block admin paths from search engines
+Disallow: /admin
+Disallow: /api
+
+# Allow important paths
+Allow: /
+Allow: /services
+Allow: /industries
+Allow: /government
+Allow: /emergency
+Allow: /about
+Allow: /contact

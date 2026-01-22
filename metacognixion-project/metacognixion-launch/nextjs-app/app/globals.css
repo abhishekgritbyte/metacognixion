@@ -1,0 +1,211 @@
+/* =============================================================================
+   FILE: app/globals.css
+   MetaCognixion Global Styles - OPTIMIZED
+   ============================================================================= */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* -----------------------------------------------------------------------------
+   CSS VARIABLES - Brand colors
+   ----------------------------------------------------------------------------- */
+:root {
+  /* Primary palette */
+  --mc-primary: #00c3ff;
+  --mc-secondary: #0066ff;
+  --mc-accent: #22c55e;
+  --mc-emergency: #dc2626;
+  
+  /* Dark theme */
+  --mc-dark-100: #0a1628;
+  --mc-dark-200: #030810;
+  --mc-dark-300: #020408;
+  
+  /* Text */
+  --mc-text-primary: #ffffff;
+  --mc-text-secondary: #94a3b8;
+  --mc-text-muted: #64748b;
+  
+  /* Borders */
+  --mc-border: rgba(0, 195, 255, 0.2);
+  
+  /* Fonts */
+  --font-sans: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* -----------------------------------------------------------------------------
+   BASE STYLES
+   ----------------------------------------------------------------------------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  body {
+    @apply bg-slate-950 text-white;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  
+  /* Focus styles for accessibility */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-cyan-500;
+  }
+  
+  /* Selection styling */
+  ::selection {
+    @apply bg-cyan-500/30 text-white;
+  }
+  
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-slate-900;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-700 rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-600;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+   COMPONENT STYLES
+   ----------------------------------------------------------------------------- */
+@layer components {
+  /* Gradient text */
+  .text-gradient {
+    @apply bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent;
+  }
+  
+  /* Primary button */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2;
+    @apply bg-gradient-to-r from-cyan-500 to-blue-500;
+    @apply hover:from-cyan-400 hover:to-blue-400;
+    @apply text-slate-900 font-semibold;
+    @apply px-6 py-3 rounded-lg;
+    @apply transition-all duration-200;
+    @apply shadow-lg shadow-cyan-500/25;
+    @apply hover:shadow-cyan-500/40 hover:scale-[1.02];
+  }
+  
+  /* Secondary button */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2;
+    @apply border-2 border-slate-600 hover:border-cyan-500;
+    @apply text-white font-semibold;
+    @apply px-6 py-3 rounded-lg;
+    @apply transition-all duration-200;
+  }
+  
+  /* Emergency button */
+  .btn-emergency {
+    @apply inline-flex items-center justify-center gap-2;
+    @apply bg-red-600 hover:bg-red-500;
+    @apply text-white font-semibold;
+    @apply px-6 py-3 rounded-lg;
+    @apply transition-all duration-200;
+    @apply shadow-lg shadow-red-500/25;
+  }
+  
+  /* Card styles */
+  .card {
+    @apply p-6 rounded-2xl;
+    @apply bg-slate-800/30 border border-slate-700/50;
+    @apply hover:border-cyan-500/30 transition-colors;
+  }
+  
+  /* Section label */
+  .section-label {
+    @apply text-cyan-400 text-sm font-mono mb-4 block;
+  }
+  
+  /* Input styles */
+  .input {
+    @apply w-full px-4 py-3;
+    @apply bg-slate-900 border border-slate-700 rounded-lg;
+    @apply text-white placeholder-slate-500;
+    @apply focus:outline-none focus:border-cyan-500;
+    @apply transition-colors;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+   UTILITY STYLES
+   ----------------------------------------------------------------------------- */
+@layer utilities {
+  /* Hide scrollbar but keep functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  /* Text balance for headlines */
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  /* Animation delays */
+  .animation-delay-150 { animation-delay: 150ms; }
+  .animation-delay-300 { animation-delay: 300ms; }
+  .animation-delay-500 { animation-delay: 500ms; }
+  
+  /* Glow effects */
+  .glow-cyan { box-shadow: 0 0 20px rgba(0, 195, 255, 0.3); }
+  .glow-red { box-shadow: 0 0 20px rgba(220, 38, 38, 0.3); }
+  
+  /* Glass effect */
+  .glass { @apply bg-slate-950/80 backdrop-blur-md; }
+}
+
+/* -----------------------------------------------------------------------------
+   ANIMATIONS
+   ----------------------------------------------------------------------------- */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 195, 255, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(0, 195, 255, 0.5); }
+}
+
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-glow-pulse { animation: glow-pulse 3s ease-in-out infinite; }
+
+/* -----------------------------------------------------------------------------
+   REDUCED MOTION
+   ----------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+   PRINT STYLES
+   ----------------------------------------------------------------------------- */
+@media print {
+  body { @apply bg-white text-black; }
+  .no-print { display: none !important; }
+}

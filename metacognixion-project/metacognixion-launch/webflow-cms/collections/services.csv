@@ -1,0 +1,107 @@
+name,slug,headline,subheadline,description,cta_text,priority,is_featured,meta_title,meta_description
+Development On The Go™,development-on-the-go,"Emergency Project Takeover & Rapid Rescue","When deadlines are non-negotiable and failure isn't an option.","When your project is in crisis—stalled development, missed deadlines, team departure, or technical debt spiraling out of control—MetaCognixion's Development On The Go™ team deploys within hours, not weeks.
+
+**What We Do:**
+- Rapid assessment and stabilization within 48 hours
+- Team augmentation or complete takeover
+- Technical debt remediation
+- Deadline recovery and acceleration
+- Production incident response
+
+**Why MetaCognixion:**
+Our Florida-based command center coordinates elite execution nodes globally, ensuring 24/7 coverage for mission-critical situations. We've recovered projects for international customs authorities under extreme regulatory deadlines.
+
+**Response Times:**
+- Emergency assessment: 2-4 hours
+- Team deployment: 24-72 hours
+- Full stabilization: 1-2 weeks",Start Emergency Assessment,1,true,Emergency Project Takeover | Development On The Go™ | MetaCognixion,Urgent project rescue and emergency takeover services. 24/7 response team. Florida-based command with global execution. Recover your project in 72 hours.
+
+AI Development,ai-development,"AI Solutions That Transform Operations","Custom AI agents, ML models, and intelligent automation built for enterprise scale.","MetaCognixion delivers production-ready AI solutions that move beyond proof-of-concept into real business impact. Our AI development spans the full spectrum from conversational agents to predictive analytics.
+
+**Capabilities:**
+- Custom LLM integrations and fine-tuning
+- Intelligent automation and workflow AI
+- Computer vision and document processing
+- Predictive analytics and forecasting
+- AI agent development and orchestration
+
+**Our Approach:**
+We build AI systems designed for reliability, explainability, and scale. Every solution includes comprehensive testing, monitoring, and compliance documentation—essential for regulated industries.
+
+**Deployment Options:**
+- Cloud-native (AWS, GCP, Azure)
+- On-premise for sensitive environments
+- Hybrid architectures
+- Edge deployment for low-latency requirements",Schedule AI Consultation,2,true,AI Development Services | Custom AI Solutions | MetaCognixion,Enterprise AI development services. Custom LLM integrations machine learning models and intelligent automation. Production-ready AI built for scale.
+
+Blockchain Infrastructure,blockchain-infrastructure,"Enterprise Blockchain & Web3 Development","Secure, scalable distributed systems for the next generation of digital infrastructure.","From smart contract development to full DeFi protocol architecture, MetaCognixion builds blockchain solutions that meet enterprise security and compliance requirements.
+
+**Services:**
+- Smart contract development and auditing
+- DeFi protocol design and implementation
+- NFT platforms and marketplaces
+- Private/permissioned blockchain networks
+- Tokenomics design and implementation
+- Web3 application development
+
+**Security First:**
+Every blockchain deployment undergoes rigorous security audits. We implement multi-signature controls, formal verification where applicable, and comprehensive testing suites.
+
+**Compliance Ready:**
+Our blockchain solutions include documentation and architecture designed for regulatory review, essential for financial services and government applications.",Discuss Blockchain Project,3,true,Blockchain Development | Smart Contracts & Web3 | MetaCognixion,Enterprise blockchain development services. Smart contracts DeFi protocols NFT platforms. Security-audited and compliance-ready solutions.
+
+XR & Simulation,xr-simulation,"Extended Reality & Simulation Systems","Immersive experiences that train, simulate, and transform.","MetaCognixion creates extended reality solutions that go beyond novelty into genuine operational value—training simulations, digital twins, and immersive experiences that deliver measurable outcomes.
+
+**Capabilities:**
+- VR training and simulation environments
+- AR enterprise applications
+- Digital twin development
+- Game engine expertise (Unity, Unreal)
+- Mixed reality experiences
+- Simulation for defense and industrial applications
+
+**Use Cases:**
+- High-risk environment training
+- Equipment operation simulation
+- Architectural and engineering visualization
+- Medical and surgical training
+- Industrial process simulation
+
+**Hardware Agnostic:**
+We develop for all major platforms including Meta Quest, HoloLens, Varjo, and custom hardware solutions.",Explore XR Solutions,4,true,XR Development | Virtual Reality & Simulation | MetaCognixion,Extended reality development services. VR training simulations AR applications digital twins. Enterprise-grade immersive experiences.
+
+LMS & XR Learning,lms-xr-learning,"Learning Platforms With Immersive Integration","Next-generation learning management systems enhanced with extended reality.","MetaCognixion builds learning management systems that integrate seamlessly with immersive XR experiences, creating training programs that dramatically improve retention and engagement.
+
+**Platform Features:**
+- Custom LMS development or enhancement
+- XR content integration
+- Adaptive learning paths
+- Analytics and competency tracking
+- SCORM/xAPI compliance
+- Mobile-first design
+
+**XR Learning Modules:**
+- Hands-on equipment training
+- Soft skills simulation
+- Safety and compliance scenarios
+- Onboarding experiences
+- Assessment and certification
+
+**Enterprise Integration:**
+Our LMS solutions integrate with existing HR systems, single sign-on providers, and enterprise infrastructure.",Discuss Learning Platform,5,false,LMS Development | XR Learning Platforms | MetaCognixion,Custom learning management systems with XR integration. Immersive training adaptive learning enterprise LMS development.
+
+Custom Software & SaaS,custom-software-saas,"Enterprise Software & SaaS Platform Development","Scalable, secure software solutions built for your specific operational needs.","When off-the-shelf doesn't fit, MetaCognixion builds custom software solutions designed precisely for your workflows, compliance requirements, and scale expectations.
+
+**What We Build:**
+- Multi-tenant SaaS platforms
+- Enterprise internal tools
+- API development and integration
+- Data platforms and pipelines
+- Workflow automation systems
+- Mobile applications (iOS, Android, cross-platform)
+
+**Technology Stack:**
+We select technologies based on your requirements, not trends. Our team has deep expertise across modern stacks including TypeScript/Node.js, Python, Go, React, and cloud-native architectures.
+
+**From MVP to Scale:**
+Whether you're validating a new product idea or rebuilding a legacy system, we deliver production-ready software with the architecture to scale.",Start Software Project,6,true,Custom Software Development | SaaS Platforms | MetaCognixion,Enterprise custom software and SaaS development. Scalable secure solutions built for your specific requirements. From MVP to enterprise scale.

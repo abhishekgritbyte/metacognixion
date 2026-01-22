@@ -1,0 +1,308 @@
+// =============================================================================
+// FILE: prisma/schema.optimized.prisma
+// Optimized Database Schema with Composite Indexes
+// MetaCognixion Performance Optimization
+// =============================================================================
+
+generator client {
+  provider = "prisma-client-js"
+  // Enable Prisma Accelerate for connection pooling (optional)
+  // previewFeatures = ["driverAdapters"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  // For Prisma Accelerate or PgBouncer connection pooling:
+  // directUrl = env("DIRECT_DATABASE_URL")
+}
+
+// -----------------------------------------------------------------------------
+// ENUMS
+// -----------------------------------------------------------------------------
+
+enum LeadType {
+  emergency
+  government
+  standard
+}
+
+enum LeadStatus {
+  new
+  qualified
+  contacted
+  meeting_scheduled
+  proposal_sent
+  won
+  lost
+}
+
+enum ServiceType {
+  ai_development
+  blockchain
+  xr_simulation
+  lms_xr
+  saas_platform
+  takeover
+  custom_software
+}
+
+enum Industry {
+  government
+  education
+  enterprise
+  retail
+  healthcare
+  finance
+  other
+}
+
+enum Timeline {
+  immediate   // 72 hours
+  urgent      // 7 days
+  standard    // 14 days
+  flexible    // 30 days
+  planning    // 60+ days
+}
+
+enum EventType {
+  lead_created
+  conversation_started
+  conversation_ended
+  booking_created
+  booking_confirmed
+  ghl_contact_created
+  ghl_opportunity_created
+  email_sent
+  sms_sent
+  error
+}
+
+// -----------------------------------------------------------------------------
+// LEAD MODEL — OPTIMIZED
+// -----------------------------------------------------------------------------
+
+model Lead {
+  id                String       @id @default(cuid())
+  
+  // Lead Classification
+  leadType          LeadType     @default(standard)
+  status            LeadStatus   @default(new)
+  priority          Int          @default(5) // 1-10, 1 = highest
+  
+  // Contact Information
+  firstName         String?
+  lastName          String?
+  email             String?
+  phone             String?
+  company           String?
+  jobTitle          String?
+  
+  // Project Details
+  industry          Industry?
+  serviceInterest   ServiceType[]
+  timeline          Timeline?
+  budgetMin         Int?
+  budgetMax         Int?
+  projectSummary    String?       @db.Text
+  techStack         String[]      @default([])
+  identifiedRisks   String[]      @default([])
+  
+  // Routing & Source
+  assignedTo        String?       // Team member ID
+  source            String?       @default("webflow")
+  utmSource         String?
+  utmMedium         String?
+  utmCampaign       String?
+  referrer          String?
+  landingPage       String?
+  
+  // External IDs
+  ghlContactId      String?       @unique
+  ghlOpportunityId  String?
+  calendarEventId   String?
+  
+  // Consent & Compliance
+  consentMarketing  Boolean       @default(false)
+  consentDataUse    Boolean       @default(false)
+  ipAddress         String?
+  userAgent         String?
+  
+  // Timestamps
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+  lastContactedAt   DateTime?
+  meetingScheduled  DateTime?
+  
+  // Relations
+  conversations     Conversation[]
+  events            EventLog[]
+  
+  // ✅ OPTIMIZED INDEXES
+  @@index([email])                           // Email lookup
+  @@index([phone])                           // Phone lookup
+  @@index([leadType])                        // Type filtering
+  @@index([status])                          // Status filtering
+  @@index([createdAt])                       // Date sorting
+  
+  // ✅ NEW COMPOSITE INDEXES for common queries
+  @@index([leadType, status])                // Dashboard: filter by type + status
+  @@index([leadType, createdAt])             // Dashboard: type counts over time
+  @@index([status, priority])                // Priority queue ordering
+  @@index([status, createdAt])               // Status + date filtering
+  @@index([assignedTo, status])              // Team member workload view
+  @@index([createdAt, leadType, status])     // Analytics aggregations
+}
+
+// -----------------------------------------------------------------------------
+// CONVERSATION MODEL — OPTIMIZED
+// -----------------------------------------------------------------------------
+
+model Conversation {
+  id              String    @id @default(cuid())
+  sessionId       String    @unique
+  
+  // Conversation Data
+  transcript      Json      // Array of { role, content, timestamp }
+  metadata        Json?     // Device info, page, UTM, etc.
+  
+  // AI Analysis
+  extractedData   Json?     // Structured data extracted by Atlas
+  sentiment       String?   // positive, neutral, negative
+  intent          String?   // booking, inquiry, emergency, etc.
+  
+  // Status
+  isComplete      Boolean   @default(false)
+  convertedToLead Boolean   @default(false)
+  
+  // Timestamps
+  startedAt       DateTime  @default(now())
+  endedAt         DateTime?
+  
+  // Relations
+  lead            Lead?     @relation(fields: [leadId], references: [id])
+  leadId          String?
+  
+  // ✅ OPTIMIZED INDEXES
+  @@index([sessionId])                       // Session lookup
+  @@index([startedAt])                       // Date sorting
+  
+  // ✅ NEW COMPOSITE INDEXES
+  @@index([isComplete, convertedToLead])     // Conversion funnel queries
+  @@index([leadId, startedAt])               // Lead conversation history
+  @@index([isComplete, startedAt])           // Active conversation queries
+  @@index([convertedToLead, startedAt])      // Conversion analytics
+}
+
+// -----------------------------------------------------------------------------
+// EVENT LOG MODEL — OPTIMIZED
+// -----------------------------------------------------------------------------
+
+model EventLog {
+  id          String    @id @default(cuid())
+  
+  // Event Details
+  eventType   EventType
+  payload     Json?
+  error       String?   @db.Text
+  
+  // Context
+  sessionId   String?
+  endpoint    String?
+  
+  // Timestamps
+  createdAt   DateTime  @default(now())
+  
+  // Relations
+  lead        Lead?     @relation(fields: [leadId], references: [id])
+  leadId      String?
+  
+  // ✅ OPTIMIZED INDEXES
+  @@index([eventType])                       // Event type filtering
+  @@index([createdAt])                       // Date sorting
+  @@index([leadId])                          // Lead activity lookup
+  
+  // ✅ NEW COMPOSITE INDEXES
+  @@index([eventType, createdAt])            // Audit log queries
+  @@index([leadId, eventType])               // Lead event history by type
+  @@index([leadId, createdAt])               // Lead timeline
+}
+
+// -----------------------------------------------------------------------------
+// BOOKING MODEL — OPTIMIZED
+// -----------------------------------------------------------------------------
+
+model Booking {
+  id              String    @id @default(cuid())
+  
+  // Calendar Event
+  calendarEventId String    @unique
+  calendarId      String    // Which calendar
+  meetLink        String?
+  
+  // Meeting Details
+  meetingType     String    // emergency_takeover, gov_briefing, discovery
+  title           String
+  description     String?   @db.Text
+  
+  // Time
+  startTime       DateTime
+  endTime         DateTime
+  timezone        String    @default("America/New_York")
+  
+  // Attendees
+  attendeeEmail   String
+  attendeeName    String?
+  
+  // Status
+  status          String    @default("confirmed") // confirmed, cancelled, completed
+  reminderSent    Boolean   @default(false)
+  
+  // Timestamps
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  
+  // ✅ OPTIMIZED INDEXES
+  @@index([calendarEventId])                 // Calendar sync lookup
+  @@index([startTime])                       // Date sorting
+  @@index([attendeeEmail])                   // Attendee lookup
+  
+  // ✅ NEW COMPOSITE INDEXES
+  @@index([status, startTime])               // Upcoming confirmed meetings
+  @@index([meetingType, startTime])          // Meetings by type over time
+  @@index([attendeeEmail, status])           // User booking history
+}
+
+// -----------------------------------------------------------------------------
+// OPTIONAL: ADMIN USER MODEL (for production auth)
+// -----------------------------------------------------------------------------
+
+// model AdminUser {
+//   id            String    @id @default(cuid())
+//   email         String    @unique
+//   passwordHash  String
+//   name          String
+//   role          String    @default("OPERATOR")
+//   permissions   String[]  @default([])
+//   isActive      Boolean   @default(true)
+//   lastLoginAt   DateTime?
+//   createdAt     DateTime  @default(now())
+//   updatedAt     DateTime  @updatedAt
+//   
+//   @@index([email])
+//   @@index([role])
+// }
+
+// -----------------------------------------------------------------------------
+// OPTIONAL: SETTINGS MODEL (for runtime configuration)
+// -----------------------------------------------------------------------------
+
+// model Setting {
+//   id        String   @id @default(cuid())
+//   key       String   @unique
+//   value     Json
+//   updatedAt DateTime @updatedAt
+//   updatedBy String?
+//   
+//   @@index([key])
+// }
